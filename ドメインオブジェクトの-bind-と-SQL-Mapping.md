@@ -1,6 +1,6 @@
 ## 概要
 
-* HTTP Request のドメインオブジェクトへのマッピングは、Spring MVC のDirect Field Accerss を使う
+* HTTP Request からドメインオブジェクトへのマッピングは、Spring MVC のDirect Field Accerss を使う
 * データベースとドメインオブジェクトのマッピングは、 MyBatis の SQL Mapper を使う
 * どらの場合もドメインオブジェクトの private　フィールドをフレームワークが直接アクセスする
 * ドメインオブジェクトに マッピング用の記述は不要（getter/setter, アノテーション）
