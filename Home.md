@@ -1,1 +1,1 @@
-Welcome to the isolating-the-domain wiki!
+[[３層＋ドメインモデル]]
