@@ -88,3 +88,25 @@ class RegisterController {
 ``` java
     binder.registerCustomEditor(String.class, new StringTrimmerEditor(false));
 ```
+
+### 数値（Number型）への変換
+
+* BigDecimal, Integer など
+* 数値に変換できる文字列であれば、特に指定は不要（自動で型変換）
+* 長さがゼロの場合は、null が設定される
+* 数値に変換できない文字列は、typeMismatchを起こす( messages.properties と messages_ja.propertiesでユーザにやさしいメッセージを設定できる
+```
+# Errors [Type]
+typeMismatch.java.math.BigDecimal=数字を入力して下さい。
+typeMismatch.java.time.LocalDate=日付を入力して下さい。
+```
+### 日付
+
+* Spring の`@DateTimeFormat`で文字列表現から明示的に変換する
+* 長さゼロの文字列の場合、null　に設定される
+* 変換できない場合は、typeMismath エラー
+
+``` java
+ @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    LocalDate value ;
+```
