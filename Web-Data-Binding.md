@@ -2,12 +2,19 @@
 
 ## 概要
 
-*プレゼンテーション層の `@Controller`で、ドメインオブジェクトへのData Bindingを実行する
+*　プレゼンテーション層の `@Controller`で、ドメインオブジェクトへのData Bindingを実行する
 * ドメインオブジェクトの値フィールド（文字列、数値型、日付型）に直接Bindする(Direct Field Access)
 * 入力（文字列）を、適切に型変換してBindする
 * バリデーションは、ドメインオブジェクトに宣言したBean Balidationを`@Controller`が実行する
 
-## Web Data Binding
+## Web Data Bindingの設定
+`@ControllerAdvice`で、バインディングの動作を設定する
+* `binder.initDirectFieldAccess` ダイレクトフィールドアクセスの指定
+
+  `getter/setter`を使わずに、Spring MVCの`WebDataBinder`が、ドメインオブジェクトのフィールドを直接アクセスする
+* アクセスの制御
+
+  `binder.setAllowedFields/setDisallowedFields`で、フィールドを保護する
 
 ``` java
 @ControllerAdvice
