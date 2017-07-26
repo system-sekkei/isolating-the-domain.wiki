@@ -1,0 +1,38 @@
+#ユーザの入力をドメインオブジェクトのマッピングする
+
+## 概要
+
+*プレゼンテーション層の `@Controller`で、ドメインオブジェクトへのData Bindingを実行する
+* ドメインオブジェクトの値フィールド（文字列、数値型、日付型）に直接Bindする(Direct Field Access)
+* 入力（文字列）を、適切に型変換してBindする
+* バリデーションは、ドメインオブジェクトに宣言したBean Balidationを`@Controller`が実行する
+
+## Web Data Binding
+
+``` java
+@ControllerAdvice
+public class BaseControllerAdvice {
+
+    private static final String[] allowFields ;
+    private static final String[] disallowFields;
+
+    static {
+        allowFields = new String[] {
+                "to be specified",
+        };
+
+        disallowFields = new String[] {
+                "protected*",
+        };
+    }
+
+    @InitBinder
+    public void initBinder(WebDataBinder binder) {
+        binder.initDirectFieldAccess();
+        binder.setAllowedFields(allowFields);
+        binder.setDisallowedFields(disallowFields);
+
+        binder.registerCustomEditor(String.class, new StringTrimmerEditor(false));
+    }
+}
+```
