@@ -12,9 +12,14 @@
 * `binder.initDirectFieldAccess` ダイレクトフィールドアクセスの指定
 
   `getter/setter`を使わずに、Spring MVCの`WebDataBinder`が、ドメインオブジェクトのフィールドを直接アクセスする
+
+  業務ロジックを記述するドメインオブジェクトでは、バインディングのための`getter/setter`は、ノイズになるので記述しないようにする
+
+  フィールド値を`public`にアクセスする`getter/setter`は、オブジェクトの設計として好ましくない。
+  メソッドは、単にフィールドにアクセスするのではなく、判断／加工／計算のロジックを持つこと
 * アクセスの制御
 
-  `binder.setAllowedFields/setDisallowedFields`で、フィールドを保護する
+  `binder.setAllowedFields()/setDisallowedFields()`で、フィールドを保護する
 * サンプルコード
 ``` java
 @ControllerAdvice
