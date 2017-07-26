@@ -20,7 +20,7 @@
 * アクセスの制御
 
   `binder.setAllowedFields()/setDisallowedFields()`で、フィールドを保護する
-### サンプルコード(初期設定)
+### Data Binding の初期設定
 ``` java
 @ControllerAdvice
 public class BaseControllerAdvice {
@@ -48,7 +48,7 @@ public class BaseControllerAdvice {
     }
 }
 ```
-### 各コントローラでの実装例
+### 各コントローラでのフィールドへのアクセス制限
 ``` java
 @Controller
 @RequestMapping("user/register")
