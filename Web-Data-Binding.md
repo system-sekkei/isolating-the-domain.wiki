@@ -73,3 +73,18 @@ class RegisterController {
     ...
 }
 ```
+
+## 型変換
+
+ユーザ入力(HTTP リクエスト)では、すべてのデータは文字列表現になっている。
+
+これを、適切な型に変換する。
+
+### 文字列(String型)への変換
+
+* 前後の空白は削除する(Trimming)
+* 長さゼロの文字列は、nullではなく、長さゼロの文字列とする
+* `@InitBinder`で、以下を設定する
+``` java
+    binder.registerCustomEditor(String.class, new StringTrimmerEditor(false));
+```
