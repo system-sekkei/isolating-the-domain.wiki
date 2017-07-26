@@ -110,3 +110,17 @@ typeMismatch.java.time.LocalDate=日付を入力して下さい。
  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     LocalDate value ;
 ```
+### 値の検証(Validation)
+
+* `@Controller`のリクエストハンドラメソッド（`@GetMapping/@PostMapping`)で、モデルオブジェクトにバインドする
+* 
+
+``` java
+    @PostMapping
+    String validate(@Validated @ModelAttribute("user") User user,
+                    BindingResult result) {
+        if (result.hasErrors()) return "user/register/form";
+
+        return "user/register/confirm";
+    }
+```
