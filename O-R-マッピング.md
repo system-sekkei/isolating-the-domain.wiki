@@ -16,7 +16,25 @@
 
 Java|データベース|備考
 -|-|-
-String|varchar2|
+String|文字列型|
 数値型|数値型
 LocalDate/LocalTime|DATE/TIME
+列挙型(enum)|文字列型|enumの`name()/valueOf()`で変換
 
+* SELECT 結果のカラムの値が null の場合、マッピングをしない（オブジェクトの既定値のままになる）
+
+## 実装例
+
+``` xml
+    <resultMap id="user" type="example.domain.model.user.User">
+        <id property="identifier.value" column="user_id"/>
+        <result property="name.value" column="name"/>
+    </resultMap>
+
+    <select id="findBy" resultMap="user">
+        SELECT user_id, name
+        FROM users
+        WHERE user_id = #{identifier.value}
+    </select>
+
+```
