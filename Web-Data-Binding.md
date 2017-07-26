@@ -20,7 +20,7 @@
 * アクセスの制御
 
   `binder.setAllowedFields()/setDisallowedFields()`で、フィールドを保護する
-* サンプルコード
+### サンプルコード(初期設定)
 ``` java
 @ControllerAdvice
 public class BaseControllerAdvice {
@@ -46,5 +46,30 @@ public class BaseControllerAdvice {
 
         binder.registerCustomEditor(String.class, new StringTrimmerEditor(false));
     }
+}
+```
+### 各コントローラでの実装例
+``` java
+@Controller
+@RequestMapping("user/register")
+@SessionAttributes({"user"})
+class RegisterController {
+
+    private static final String[] accept =
+            {
+                    "identifier.value",
+                    "name.value",
+
+                    "dateOfBirth.value",
+                    "gender.value",
+                    "phoneNumber.value",
+            };
+
+    @InitBinder
+    public void initBinder(WebDataBinder binder) {
+        binder.setAllowedFields(accept);
+    }
+
+    ...
 }
 ```
