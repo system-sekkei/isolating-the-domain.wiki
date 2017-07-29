@@ -21,8 +21,10 @@ String|文字列型|
 LocalDate/LocalTime|DATE/TIME
 列挙型(enum)|文字列型|enumの`name()/valueOf()`で変換
 
-* SELECT 結果のカラムの値が null の場合、マッピングをしない（オブジェクトの既定値のままになる）
-
+# SQL MapperのNULL値の扱い
+* SELECT のカラムの値が null の場合、SQL Mapperは、マッピングをしない
+* 値オブジェクトが存在する場合、値フィールドは既定値のままになる
+* オブジェクトが存在しない場合、値オブジェクトを生成しない
 
 ## 実装例
 
