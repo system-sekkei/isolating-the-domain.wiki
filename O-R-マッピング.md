@@ -23,6 +23,7 @@ LocalDate/LocalTime|DATE/TIME
 
 * SELECT 結果のカラムの値が null の場合、マッピングをしない（オブジェクトの既定値のままになる）
 
+
 ## 実装例
 
 ``` xml
@@ -38,3 +39,7 @@ LocalDate/LocalTime|DATE/TIME
     </select>
 
 ```
+
+## コレクション型のフィールド
+* （暫定）
+* ドメインオブジェクトのフィールドがコレクション型（配列、List、Setなど）の場合、個別にSELECTを行い、データソース層で組み立てる
