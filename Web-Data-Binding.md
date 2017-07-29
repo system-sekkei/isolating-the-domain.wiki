@@ -1,11 +1,12 @@
 # ユーザ入力のマッピング(Data Bind)
 
 ## 概要
+* ドメインオブジェクトに画面とのマッピングの関心事を持ち込まないために、Direct Field Accessを採用する
 
-* プレゼンテーション層の `@Controller`で、ドメインオブジェクトへのData Bindingを実行する
-* ドメインオブジェクトの値フィールド（文字列、数値型、日付型）に直接Bindする(Direct Field Access)
-* 入力（文字列）を、適切に型変換してBindする
-* バリデーションは、ドメインオブジェクトに宣言したBean Balidationを`@Controller`が実行する
+  Direct Field Access ：ドメインオブジェクトの値フィールド（文字列、数値型、日付型、列挙型、コレクション型）にフレームワークが直接Bindする(getter/setterは不要)
+* プレゼンテーション層の `@Controller`クラスが、ドメインオブジェクトへのData Bindingを実行する
+* 入力された文字列データを、適切に型変換してBindする
+* バリデーションは、ドメインオブジェクトにBean Balidationを宣言し、`@Controller`のリクエストハンドラメソッドがBinding時に実行する
 
 ## Web Data Bindingの設定
 `@ControllerAdvice`で、バインディングの動作を設定する
