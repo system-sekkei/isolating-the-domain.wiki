@@ -117,10 +117,10 @@ typeMismatch.java.time.LocalDate=日付を入力して下さい。
 
   `@ModleAttibute("user") User user` : User 型のオブジェクト user をModel に追加
 * `@Validated` : User型に宣言された Bean Validation に基づいて入力値の検証
-* 値が正しければ、user オブジェクトが作成され、入力データがバインドされる
 * 値に不正があれば(`bindingResult.hasErrors()`)、入力フォームを再表示
-
-　 不正な入力値は、user オブジェクトには、バインドされない
+* 値に不正がある場合のUserオブジェクトの状態は２通りある
+    * 型変換エラー（TypeMismatchException)の場合 その値のバインドは行われなず初期値のまま
+    * BeanValidationによって不正が検出された場合、その値はUserオブジェクトにバインドされる
 
 ``` java
     @PostMapping
