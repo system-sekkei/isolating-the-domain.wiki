@@ -119,7 +119,7 @@ typeMismatch.java.time.LocalDate=日付を入力して下さい。
 * `@Validated` : User型に宣言された Bean Validation に基づいて入力値の検証
 * 値に不正があれば(`bindingResult.hasErrors()`)、入力フォームを再表示
 * 値に不正がある場合のUserオブジェクトの状態は２通りある
-    * 型変換エラー（TypeMismatchException)の場合 その値のバインドは行われなず初期値のまま
+    * 型変換エラー（TypeMismatchException)の場合、その値のバインドは行われなず初期値のまま。
     * BeanValidationによって不正が検出された場合、その値はUserオブジェクトにバインドされる
 
 ``` java
